@@ -1,0 +1,1 @@
+var url = "/api/get_location_names";

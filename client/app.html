@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Property Price Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Price Predictor <span>AI</span></h1>
+            <p>Get an instant, accurate estimate of Bangalore home's value using our AI algorithm 🤖✨</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Panel -->
+            <div class="panel left-panel">
+                <div class="panel-header">
+                    <i data-lucide="home" style="width: 28px; height: 28px; stroke-width: 2.5;"></i>
+                    <h2>Property Details</h2>
+                </div>
+
+                <div class="form-content">
+                    <!-- Location -->
+                    <div class="form-group" id="location-group">
+                        <label class="label">
+                            <i data-lucide="map-pin" style="width: 16px; height: 16px;"></i>
+                            Location
+                        </label>
+                        <div class="dropdown-container">
+                            <button class="dropdown-trigger placeholder" id="location-trigger">
+                                <span id="location-value">Select location</span>
+                                <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+                            </button>
+                            <div class="dropdown-menu" id="location-menu">
+                                <div class="loading-spinner" style="padding: 1rem; text-align: center; opacity: 0.5; font-size: 0.875rem;">Loading locations...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bedrooms -->
+                    <div class="form-group">
+                        <label class="label">
+                            <i data-lucide="bed" style="width: 16px; height: 16px;"></i>
+                            Bedrooms (BHK)
+                        </label>
+                        <div class="segmented-control" id="bedrooms-control">
+                            <button class="segment-btn" data-value="1">1</button>
+                            <button class="segment-btn" data-value="2">2</button>
+                            <button class="segment-btn" data-value="3">3</button>
+                            <button class="segment-btn" data-value="4">4</button>
+                            <button class="segment-btn" data-value="5">5</button>
+                        </div>
+                    </div>
+
+                    <!-- Bathrooms -->
+                    <div class="form-group">
+                        <label class="label">
+                            <i data-lucide="bath" style="width: 16px; height: 16px;"></i>
+                            Bathrooms
+                        </label>
+                        <div class="segmented-control" id="bathrooms-control">
+                            <button class="segment-btn" data-value="1">1</button>
+                            <button class="segment-btn" data-value="2">2</button>
+                            <button class="segment-btn" data-value="3">3</button>
+                            <button class="segment-btn" data-value="4">4</button>
+                            <button class="segment-btn" data-value="5">5</button>
+                        </div>
+                    </div>
+
+                    <!-- Square Footage -->
+                    <div class="form-group">
+                        <label class="label">
+                            <i data-lucide="maximize" style="width: 16px; height: 16px;"></i>
+                            Square Footage
+                        </label>
+                        <input type="number" class="input" id="sqft-input" placeholder="e.g., 1000">
+                    </div>
+                </div>
+
+                <button class="predict-btn" id="predict-btn" disabled>
+                    Predict Price
+                </button>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="panel right-panel">
+                <div class="panel-header">
+                    <i data-lucide="trending-up" style="width: 24px; height: 24px; stroke-width: 2.5;"></i>
+                    <h2>Predicted Value</h2>
+                </div>
+
+                <div class="right-content">
+                    <!-- Initial State -->
+                    <div class="state-content active" id="state-initial">
+                        <div class="sparkles-large">
+                            <i data-lucide="sparkles" style="width: 80px; height: 80px; stroke-width: 1.5;"></i>
+                        </div>
+                        <p class="initial-text">Fill out the form to get your AI-powered price prediction! 🎯</p>
+                    </div>
+
+                    <!-- Calculating State -->
+                    <div class="state-content" id="state-calculating">
+                        <div class="calculating-card">
+                            <i data-lucide="sparkles" class="spin" style="width: 24px; height: 24px;"></i>
+                            <span>Calculating...</span>
+                        </div>
+                    </div>
+
+                    <!-- Final State -->
+                    <div class="state-content" id="state-final">
+                        <div class="final-container">
+                            <div class="price-card">
+                                <p>Estimated Price</p>
+                                <h3 id="result-price">₹0</h3>
+                            </div>
+                            <div class="info-card">
+                                <p>Price per SqFt</p>
+                                <p id="result-sqft-price">₹0/sqft</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
